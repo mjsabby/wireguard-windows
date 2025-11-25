@@ -1,0 +1,62 @@
+# Private Internet Access WireGuard Configuration Template
+#
+# Instructions:
+# 1. Get your PIA WireGuard configuration from https://www.privateinternetaccess.com
+# 2. Fill in the values below from your PIA .conf file
+# 3. Update Program.cs with these values
+
+[Your Interface Configuration]
+Private Key (base64): _________________________________
+Your VPN IP Address:  10.___.___.___
+Subnet Mask:          /32 (point-to-point)
+
+[PIA Server Configuration]
+Server Public Key (base64): _________________________________
+Server Endpoint IP:         ___.___.___.___
+Server Endpoint Port:       1337
+PIA DNS Server:            10.0.0.243
+
+[Example PIA .conf file you'll download]
+----------------------------------------
+[Interface]
+PrivateKey = abcd1234EXAMPLEKEY5678wxyz==
+Address = 10.123.45.67/32
+DNS = 10.0.0.243
+
+[Peer]
+PublicKey = efgh5678EXAMPLESERVERKEY1234==
+Endpoint = 12.34.56.78:1337
+AllowedIPs = 0.0.0.0/0, ::/0
+PersistentKeepalive = 25
+----------------------------------------
+
+[How to Update Program.cs]
+Find these lines in Program.cs and replace:
+
+var myPrivateKey = "abcd1234EXAMPLEKEY5678wxyz==";
+var piaServerPublicKey = "efgh5678EXAMPLESERVERKEY1234==";
+var piaServerEndpoint = IPAddress.Parse("12.34.56.78");
+var piaAssignedIP = IPAddress.Parse("10.123.45.67");
+var piaDnsServer = IPAddress.Parse("10.0.0.243");
+
+[Common PIA WireGuard Server Regions]
+You can get the specific endpoints from PIA's website:
+- US East
+- US West
+- UK London
+- Netherlands
+- Switzerland
+- Australia
+- Japan
+- And many more...
+
+[Testing Your Configuration]
+1. Run the demo as Administrator
+2. Check the output for "✅ SUCCESS!"
+3. Verify your public IP changed to a PIA exit node
+4. Test with: curl --interface "PIA_Demo" https://api.ipify.org
+
+[Security Notes]
+- Keep your private key secure! Never commit it to version control
+- Rotate keys periodically
+- Use a different key for each device
